@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Srinath M S, Electronics and Communication Engineering student building web, IoT and AI projects.">
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Srinath M S</title>
+<canvas id="bg" aria-hidden="true"></canvas>
+<style>
+/* Layout: single editorial column, large serif name, hairline dividers, two-column sections on wide screens.
+   Palette: graphite ink, bone text, champagne accent. Type: Instrument Serif (display), Inter (body), JetBrains Mono (labels). */
+:root {
+  --bg: #0a0a0c;
+  --surface: #111115;
+  --surface-2: #17171d;
+  --line: #26262e;
+  --fg: #f2efe8;
+  --muted: #9b9aa4;
+  --dim: #6a6972;
+  --accent: #d4b07a;
+  --accent-ink: #1a1408;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.accent { color: var(--accent); }
+
+/* Top bar */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand { font-family: "Instrument Serif", Georgia, serif; font-size: 22px; letter-spacing: 0.01em; }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav a { font-size: 13px; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { padding-block: 96px 80px; position: relative; }
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 60%);
+}
+.status {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 14px; background: var(--surface);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(212,176,122,.15); }
+.name {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(56px, 11vw, 144px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-top: 28px;
+  text-wrap: balance;
+}
+.name em { color: var(--accent); font-style: italic; }
+.role {
+  margin-top: 26px;
+  font-size: clamp(17px, 2.2vw, 21px);
+  color: var(--muted);
+  max-width: 640px;
+}
+.role strong { color: var(--fg); font-weight: 500; }
+.hero-actions { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 22px; border-radius: 6px; font-size: 14px; font-weight: 500;
+  border: 1px solid var(--line); color: var(--fg); background: transparent;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { background: transparent; color: var(--accent); }
+
+.hero-meta {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  margin-top: 72px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.hero-meta > div { background: var(--surface); padding: 22px 22px 24px; min-width: 0; }
+.hero-meta .big {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 40px; line-height: 1; margin-top: 10px; color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.hero-meta .big span { color: var(--accent); }
+
+/* Sections */
+section { padding-block: 96px; border-top: 1px solid var(--line); }
+.section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 52px; align-items: start; }
+.section-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.section-lede { color: var(--muted); font-size: 16px; max-width: 620px; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.about-grid p + p { margin-top: 16px; }
+.about-grid p { color: var(--muted); font-size: 16px; }
+.about-grid p strong { color: var(--fg); font-weight: 500; }
+.focus-list { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.focus-list li {
+  display: grid; grid-template-columns: 140px 1fr; gap: 18px;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.focus-list li .mono { padding-top: 3px; }
+.focus-list li span:last-child { color: var(--fg); }
+
+/* Cards and tags */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; min-width: 0;
+  transition: border-color .25s;
+}
+.card:hover { border-color: #3a3a44; }
+.card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.card .mono { display: block; margin-bottom: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 13px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--fg);
+}
+
+/* Skills */
+.skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.skill-card p { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+/* Timeline */
+.timeline { display: grid; gap: 16px; }
+.entry {
+  display: grid; grid-template-columns: 200px 1fr; gap: 32px;
+  padding: 32px 0; border-bottom: 1px solid var(--line);
+}
+.entry:last-child { border-bottom: 0; }
+.entry-meta .mono { display: block; }
+.entry-meta .org { font-family: "Instrument Serif", Georgia, serif; font-size: 26px; line-height: 1.1; margin-top: 8px; }
+.entry h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.entry .mono { margin-top: 6px; display: block; }
+.entry ul { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+.entry li { color: var(--muted); padding-left: 22px; position: relative; font-size: 15px; }
+.entry li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 10px; height: 1px; background: var(--accent); }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.project { display: flex; flex-direction: column; gap: 14px; }
+.project .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.project h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.08; letter-spacing: -0.01em; }
+.project p { color: var(--muted); font-size: 14px; }
+.project ul { list-style: none; display: grid; gap: 8px; }
+.project li { color: var(--muted); font-size: 14px; padding-left: 20px; position: relative; }
+.project li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 10px; height: 1px; background: var(--accent); }
+.project .tags { margin-top: auto; padding-top: 8px; }
+.status-pill {
+  font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid rgba(212,176,122,.35); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+
+/* Achievements, certs, education */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stack { display: grid; gap: 16px; align-content: start; }
+.cert h3 { font-size: 16px; font-weight: 600; }
+.cert .mono { color: var(--accent); margin-bottom: 8px; }
+.cert-list { list-style: none; display: grid; gap: 12px; }
+.cert-list li { color: var(--fg); font-size: 15px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.cert-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.stat-row { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 22px; }
+.stat-row .big { font-family: "Instrument Serif", Georgia, serif; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-row .mono { display: block; margin-top: 8px; }
+
+/* Contact */
+.contact { padding-block: 120px 80px; }
+.contact-title {
+  font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+  font-size: clamp(48px, 9vw, 116px); line-height: .95; letter-spacing: -0.02em; text-wrap: balance;
+}
+.contact-title em { color: var(--accent); }
+.contact-row { display: flex; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
+.contact-row .btn { font-size: 15px; }
+.footer {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-block: 28px; border-top: 1px solid var(--line);
+}
+
+/* Background layer: golden spider web and cursor sparkles, fixed behind content */
+#bg {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+body > header, body > main, body > section, body > footer { position: relative; z-index: 1; }
+
+/* Entrance: visible at rest, subtle lift on load */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .rise.d2 { animation-delay: .12s; }
+  .rise.d3 { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-meta { grid-template-columns: repeat(2, 1fr); }
+  .section-head { grid-template-columns: 1fr; gap: 14px; }
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 680px) {
+  .hero { padding-block: 64px 56px; }
+  section { padding-block: 72px; }
+  .nav { gap: 16px; }
+  .skill-groups, .split, .projects { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: 1fr; gap: 12px; }
+  .focus-list li { grid-template-columns: 1fr; gap: 6px; }
+  .hero-meta .big { font-size: 32px; }
+}
+</style>
+
+<header class="wrap topbar">
+  <a class="brand" href="#top">Srinath <span class="accent">M S</span></a>
+  <nav class="nav mono" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="status rise mono"><span class="dot"></span> Open to software and telecom roles</div>
+    <h1 class="name rise d2">Srinath <em>M S</em></h1>
+    <p class="role rise d3"><strong>Electronics and Communication engineering student</strong> building web, IoT and AI projects, with hands-on work in network communications and full stack Java.</p>
+    <div class="hero-actions rise d3">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="#projects">View projects</a>
+    </div>
+
+    <div class="hero-meta rise d3">
+      <div><span class="mono">CGPA</span><div class="big">7.9<span>/10</span></div></div>
+      <div><span class="mono">Projects</span><div class="big">05</div></div>
+      <div><span class="mono">Certifications</span><div class="big">10<span>+</span></div></div>
+      <div><span class="mono">Technical talks</span><div class="big">4<span>+</span></div></div>
+    </div>
+  </div>
+</main>
+
+<section id="about" class="wrap">
+  <div class="section-head">
+    <span class="mono">01 — About</span>
+    <h2 class="section-title">An engineer who builds <em class="accent">software</em> and understands the network beneath it.</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I am a B.E. Electronics and Communication Engineering student at <strong>V.S.B. Engineering College, Karur</strong> (2023–2027), with a CGPA of <strong>7.9</strong>. I am from Namakkal, Tamil Nadu.</p>
+      <p>I am working towards a career in software engineering and problem-solving. I have built web and IoT-based projects, and my internship at BSNL introduced me to network communications, which led to my interest in telecommunications.</p>
+      <p>I have led a four-member team during a college mini project and delivered 4+ technical presentations at inter-college events.</p>
+    </div>
+    <ul class="focus-list" aria-label="Focus areas">
+      <li><span class="mono">Direction</span><span>Software engineering and problem-solving</span></li>
+      <li><span class="mono">Domain</span><span>Telecommunications and network communication</span></li>
+      <li><span class="mono">Hardware</span><span>Arduino, ESP32 and embedded systems</span></li>
+      <li><span class="mono">Strength</span><span>Team leadership and technical presentation</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-head">
+    <span class="mono">02 — Skills</span>
+    <h2 class="section-title">Tools I use to <em class="accent">build</em>.</h2>
+  </div>
+  <div class="skill-groups">
+    <article class="card skill-card">
+      <span class="mono">Languages</span>
+      <h3>Programming</h3>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">MySQL</span>
+      </div>
+      <p>Java for full stack work, Python for scripting and AI projects, and SQL for database queries.</p>
+    </article>
+    <article class="card skill-card">
+      <span class="mono">Web</span>
+      <h3>Web technologies</h3>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span>
+      </div>
+      <p>Responsive interfaces, QR-based e-tickets and PDF receipts, deployed on GitHub Pages.</p>
+    </article>
+    <article class="card skill-card">
+      <span class="mono">Embedded</span>
+      <h3>Hardware and IoT</h3>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">ESP32-CAM</span><span class="tag">Wi-Fi</span><span class="tag">IR sensors</span>
+      </div>
+      <p>Sensors, motors and embedded integration, plus remote monitoring over Wi-Fi.</p>
+    </article>
+    <article class="card skill-card">
+      <span class="mono">Tools</span>
+      <h3>Development</h3>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag">VS Code</span><span class="tag">GitHub</span><span class="tag">Firebase</span>
+      </div>
+      <p>Version control with GitHub, editing in VS Code, and cloud data with Firebase.</p>
+    </article>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="section-head">
+    <span class="mono">03 — Experience</span>
+    <h2 class="section-title">Internships in <em class="accent">network communication</em> and <em class="accent">full stack</em>.</h2>
+  </div>
+  <div class="timeline">
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="mono">Internship</span>
+        <div class="org">BSNL</div>
+      </div>
+      <div>
+        <h3>Network Communication</h3>
+        <span class="mono">Telecommunications</span>
+        <ul>
+          <li>Gained practical exposure to basic networking concepts, communication systems and network infrastructure.</li>
+          <li>Developed an understanding of network communication, connectivity and telecommunication infrastructure.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-meta">
+        <span class="mono">Online internship</span>
+        <div class="org">Java Full Stack</div>
+      </div>
+      <div>
+        <h3>Java Full Stack Development</h3>
+        <span class="mono">Software</span>
+        <ul>
+          <li>Gained practical exposure to Java programming and full stack development concepts through hands-on learning.</li>
+          <li>Worked with web development technologies and strengthened application development skills.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="section-head">
+    <span class="mono">04 — Projects</span>
+    <h2 class="section-title">Work I have <em class="accent">built</em>.</h2>
+  </div>
+  <div class="projects">
+    <article class="card project">
+      <div class="top"><span class="mono">Web · AI</span><span class="status-pill">Platform</span></div>
+      <h3>PrimeAgent-AI</h3>
+      <p>An AI-powered college event platform for event discovery and registration.</p>
+      <ul>
+        <li>Event discovery, registration, chatbot support and a responsive web interface.</li>
+        <li>QR-based e-tickets and PDF receipt generation.</li>
+      </ul>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+    </article>
+    <article class="card project">
+      <div class="top"><span class="mono">IoT · Power</span><span class="status-pill">System</span></div>
+      <h3>IoT-Based Smart Electrical Fault Detection</h3>
+      <p>An ESP32-based smart grid monitoring system.</p>
+      <ul>
+        <li>Detects open-circuit, short-circuit and ground-fault conditions, overvoltage and temperature anomalies.</li>
+        <li>Smart relay protection, fault history, live graphs, cloud analytics and email alerts.</li>
+      </ul>
+      <div class="tags"><span class="tag">ESP32</span><span class="tag">Wi-Fi</span><span class="tag">Firebase</span><span class="tag">GPS</span></div>
+    </article>
+    <article class="card project">
+      <div class="top"><span class="mono">Robotics</span><span class="status-pill">Embedded</span></div>
+      <h3>Line Follower Robot</h3>
+      <p>An autonomous robot that follows a line using IR sensors.</p>
+      <ul>
+        <li>Accurate path detection using IR sensors and motor control.</li>
+        <li>Hands-on Arduino programming and embedded system integration.</li>
+      </ul>
+      <div class="tags"><span class="tag">Arduino</span><span class="tag">IR sensors</span><span class="tag">Motors</span></div>
+    </article>
+    <article class="card project">
+      <div class="top"><span class="mono">AI · Drones</span><span class="status-pill">Project</span></div>
+      <h3>AI Drone Crop Disease Detection</h3>
+      <p>An AI-based drone project that detects crop disease, aimed at helping farmers spot problems early.</p>
+      <div class="tags"><span class="tag">Artificial intelligence</span><span class="tag">Drones</span><span class="tag">Agriculture</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="achievements" class="wrap">
+  <div class="section-head">
+    <span class="mono">05 — Education and achievements</span>
+    <h2 class="section-title">Study, certified learning and <em class="accent">competition</em>.</h2>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <article class="card">
+        <span class="mono">Education</span>
+        <h3 style="font-size:20px">B.E. Electronics and Communication Engineering</h3>
+        <p style="color:var(--muted);margin-top:6px">V.S.B. Engineering College, Karur · 2023–2027</p>
+        <div class="stat-row">
+          <div><div class="big">7.9</div><span class="mono">CGPA</span></div>
+          <div><div class="big">4<span class="accent">+</span></div><span class="mono">Technical talks</span></div>
+        </div>
+        <p style="color:var(--muted);margin-top:22px;font-size:14px">Higher Secondary (HSC): 70% · SSLC: 100% · Sri Vani Matriculation HSS, Rasipuram</p>
+      </article>
+      <article class="card">
+        <span class="mono">Achievements</span>
+        <ul class="cert-list">
+          <li>3rd Prize, Electronics Escape Room competition</li>
+          <li>4th Prize, LIRO Robotics Event</li>
+          <li>Participated in Smart India Hackathon (SIH), Circuit Surge and Circuit Hunt</li>
+        </ul>
+      </article>
+    </div>
+    <article class="card">
+      <span class="mono">Certifications</span>
+      <ul class="cert-list">
+        <li>Certificate in Programming Using Java</li>
+        <li>Certificate in Basics of Python</li>
+        <li>Introduction to Artificial Intelligence</li>
+        <li>Introduction to IoT</li>
+        <li>Web Development, First Class with Distinction</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <span class="mono">06 — Contact</span>
+  <h2 class="contact-title" style="margin-top:24px">Let's build something <em>useful</em> together.</h2>
+  <p class="role" style="margin-top:24px">I am open to internships, graduate roles and project collaborations in software engineering and telecommunications.</p>
+  <div class="contact-row">
+    <span class="btn primary" style="user-select:all">srinathms360@gmail.com</span>
+    <a class="btn" href="https://github.com/srinathms23">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+    <a class="btn" href="https://leetcode.com/">LeetCode</a>
+  </div>
+</section>
+
+<footer class="wrap footer mono">
+  <span>© Srinath M S</span>
+  <span>V.S.B. Engineering College · Namakkal, Tamil Nadu</span>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('bg');
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GOLD = '212,176,122';
+  var DPR = 1, W = 0, H = 0, web = null, parts = [];
+
+  // Draw one web anchored at a corner. sx, sy flip the quadrant so it fans into the viewport.
+  function drawWeb(g, cx, cy, r, sx, sy) {
+    var spokes = 14, rings = 9, i, k, a, rk;
+    g.save();
+    g.translate(cx, cy);
+    g.scale(sx, sy);
+    g.strokeStyle = 'rgba(' + GOLD + ',0.42)';
+    g.lineWidth = 1.2;
+    // radial spokes
+    g.beginPath();
+    for (i = 0; i < spokes; i++) {
+      a = (Math.PI / 2) * (i / (spokes - 1));
+      g.moveTo(0, 0);
+      g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    g.stroke();
+    // spiral rings, slightly irregular so it reads as silk, not a diagram
+    for (k = 1; k <= rings; k++) {
+      rk = r * (k / rings);
+      g.beginPath();
+      for (i = 0; i < spokes; i++) {
+        a = (Math.PI / 2) * (i / (spokes - 1));
+        var wob = 1 + 0.025 * Math.sin(i * 2.3 + k * 1.7);
+        var x = Math.cos(a) * rk * wob, y = Math.sin(a) * rk * wob;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    // intersection dots
+    g.fillStyle = 'rgba(' + GOLD + ',0.75)';
+    for (k = 2; k <= rings; k += 2) {
+      for (i = 1; i < spokes; i += 3) {
+        a = (Math.PI / 2) * (i / (spokes - 1));
+        g.beginPath();
+        g.arc(Math.cos(a) * r * (k / rings), Math.sin(a) * r * (k / rings), 1.2, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    g.restore();
+  }
+
+  function buildWeb() {
+    web = document.createElement('canvas');
+    web.width = W * DPR;
+    web.height = H * DPR;
+    var g = web.getContext('2d');
+    g.scale(DPR, DPR);
+    var size = Math.min(W, H) * 0.55;
+    drawWeb(g, W, 0, size, -1, 1);   // top-right corner
+    drawWeb(g, 0, H, size, 1, -1);   // bottom-left corner
+  }
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildWeb();
+    if (reduce) drawFrame();
+  }
+
+  function drawSparkle(p) {
+    var s = p.s * p.life;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.r);
+    ctx.shadowColor = 'rgba(' + GOLD + ',' + (0.8 * p.life) + ')';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = 'rgba(' + GOLD + ',' + (0.9 * p.life) + ')';
+    ctx.beginPath();
+    ctx.moveTo(0, -s);
+    ctx.quadraticCurveTo(0, 0, s, 0);
+    ctx.quadraticCurveTo(0, 0, 0, s);
+    ctx.quadraticCurveTo(0, 0, -s, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -s);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(web, 0, 0, W, H);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.008;
+      p.r += 0.05;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      drawSparkle(p);
+    }
+  }
+
+  function loop() {
+    drawFrame();
+    requestAnimationFrame(loop);
+  }
+
+  if (!reduce) {
+    window.addEventListener('pointermove', function (e) {
+      for (var i = 0; i < 2; i++) {
+        parts.push({
+          x: e.clientX, y: e.clientY,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: (Math.random() - 0.5) * 1.2 - 0.3,
+          life: 1,
+          s: 2 + Math.random() * 4,
+          r: Math.random() * Math.PI
+        });
+      }
+      if (parts.length > 400) parts.splice(0, parts.length - 400);
+    }, { passive: true });
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
